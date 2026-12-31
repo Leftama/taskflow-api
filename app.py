@@ -2,8 +2,11 @@ from flask import Flask, jsonify, request
 import os
 import psycopg2
 from psycopg2.extras import RealDictCursor
+from prometheus_flask_exporter import PrometheusMetrics
 
 app = Flask(__name__)
+
+metrics = PrometheusMetrics(app) # Expone automáticamente /metrics
 
 def get_db_connection():
     return psycopg2.connect(
