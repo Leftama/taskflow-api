@@ -2,3 +2,10 @@ venv/
 __pycache__/
 .env
 monitor.log
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfvars
+!terraform/dev.tfvars
+!terraform/prod.tfvars
